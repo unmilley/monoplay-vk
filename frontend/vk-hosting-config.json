@@ -1,0 +1,9 @@
+{
+  "static_path": ".output/public",
+  "app_id": 51825458,
+  "endpoints": {
+    "mobile": "index.html",
+    "mvk": "index.html",
+    "web": "index.html"
+  }
+}

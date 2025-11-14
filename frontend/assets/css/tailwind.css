@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .no-spinner {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .no-spinner::-webkit-outer-spin-button,
+  .no-spinner::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+  .purchase-checkbox {
+    @apply border-2 border-info;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background-color: transparent;
+    display: inline-block;
+    position: relative;
+    margin-right: 10px;
+    cursor: pointer;
+  }
+  .purchase-checkbox:before {
+    @apply bg-info;
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    transition: all 0.3s ease-in-out;
+  }
+  .purchase-checkbox:checked:before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .monocoin-fw {
+    @apply font-normal not-italic inline-block normal-case  align-middle -scale-y-100;
+    font-family: boxicons !important;
+    font-variant: normal;
+    text-rendering: auto;
+    speak: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    font-size: 1.2857142857em;
+    line-height: 0.8em;
+    width: 1.2857142857em;
+    height: 0.8em;
+    margin-top: -0.2em !important;
+  }
+  .monocoin-fw:before {
+    content: '\ec8a';
+  }
+  .monocoin {
+    @apply font-normal not-italic inline-block normal-case  align-middle -scale-y-100;
+    font-family: boxicons !important;
+    font-variant: normal;
+    line-height: 1;
+    text-rendering: auto;
+    speak: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .monocoin:before {
+    content: '\ec8a';
+  }
+  .height-fill-available {
+    height: -webkit-fill-available;
+  }
+}
+
+@layer utilities {
+  [data-gradient].color-input .picker-popup {
+    @apply bg-base-200 rounded-b-lg !-left-full;
+  }
+  [data-gradient].color-input .text-input-container * {
+    @apply !text-base-content;
+  }
+  [data-gradient].color-input .text-format-arrows {
+    --arrow-color: oklch(var(--bc)) !important;
+  }
+  [data-gradient].color-input .text-inputs-wrapper .text-input {
+    @apply input input-xs input-bordered min-w-10;
+  }
+}
